@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>收款码 - 请支持我</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode.js/1.5.3/qrcode.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎉 请支持我</h1>
+            <p class="subtitle">扫码支付，谢谢您的支持！</p>
+        </header>
+
+        <main>
+            <!-- 收款码显示区域 -->
+            <section class="qrcode-section">
+                <div class="qrcode-container">
+                    <div id="qrcodeDisplay" class="qrcode-display"></div>
+                    <p class="qrcode-label" id="qrcodeLabel">微信支付</p>
+                </div>
+                <button class="btn btn-download" onclick="downloadQRCode()">
+                    📥 下载二维码
+                </button>
+            </section>
+
+            <!-- 标签页切换 -->
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('view')">
+                    📋 查看收款码
+                </button>
+                <button class="tab-btn" onclick="switchTab('add')">
+                    ➕ 添加收款码
+                </button>
+            </div>
+
+            <!-- 查看标签页 -->
+            <section id="viewTab" class="tab-content active">
+                <div class="qrcode-list">
+                    <h2>我的收款码</h2>
+                    <div id="qrcodeList" class="list-container">
+                        <p class="empty-tip">暂无收款码，请先添加</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 添加标签页 -->
+            <section id="addTab" class="tab-content">
+                <div class="add-form">
+                    <h2>添加新的收款码</h2>
+                    
+                    <div class="form-group">
+                        <label for="paymentType">收款方式</label>
+                        <select id="paymentType" onchange="updatePaymentTypeLabel()">
+                            <option value="wechat">微信支付</option>
+                            <option value="alipay">支付宝</option>
+                            <option value="qq">QQ 钱包</option>
+                            <option value="custom">自定义</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentValue">收款信息/链接</label>
+                        <textarea id="paymentValue" 
+                                  placeholder="输入支付宝账户、微信账户或完整的支付链接/URL"
+                                  rows="4"></textarea>
+                        <small>可以是：支付账户、收付码链接、自定义URL 等</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customLabel">自定义标签（可选）</label>
+                        <input type="text" id="customLabel" 
+                               placeholder="例如：赞赏码、打赏码">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">备注（可选）</label>
+                        <input type="text" id="description" 
+                               placeholder="例如：每一分钱都很珍贵">
+                    </div>
+
+                    <button class="btn btn-primary" onclick="addQRCode()">
+                        ✨ 添加收款码
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>© 2024 收款码系统 | 由 Cloudflare Pages 驱动</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
